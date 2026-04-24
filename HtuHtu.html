@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For My Favorite Person</title>
+    <style>
+        body {
+            background-color: #fff5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #ffb6c1;
+        }
+
+        /* The Heart Container */
+        .heart-photo {
+            width: 300px;
+            height: 300px;
+            background-color: #d63384;
+            /* This creates the heart shape */
+            clip-path: path('M150 0 C150 0 130 -20 100 -20 C50 -20 0 30 0 80 C0 130 50 190 150 250 C250 190 300 130 300 80 C300 30 250 -20 200 -20 C170 -20 150 0 150 0 Z');
+            transform: scale(1.2);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .heart-photo:hover {
+            transform: scale(1.3);
+        }
+
+        .heart-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message {
+            margin-top: 50px;
+            color: #85002d;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Hello My World</h1>
+
+    <div class="heart-photo">
+        <img src="https://i.postimg.cc/cLLCqZQw/Messenger-creation-82EC9275-19FE-4AA3-A0CC-A95BB9D42B08.jpg" alt="Our Memory">
+    </div>
+
+    <p class="message">"Every day with you is my favorite day."</p>
+
+</body>
+</html>
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('falling-heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    heart.style.position = 'fixed';
+    heart.style.top = '-20px';
+    heart.style.fontSize = Math.random() * 10 + 15 + "px";
+    heart.style.zIndex = '-1';
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 5000);
+}
+setInterval(createHeart, 300);
+</script>
+
+<style>
+@keyframes fall {
+    to { transform: translateY(105vh); }
+}
+.falling-heart {
+    animation: fall linear forwards;
+}
+</style>
+    <div id="secret-message">
+        <h2 style="color: #f5d76e; margin-top: 0;">To My Favorite BestFriend,</h2>
+        <p>
+            I wanted to create something as unique and beautiful as you are. 
+            No matter where we go or what we do, you are my favorite part of every day.
+        </p>
+        <p style="font-size: 1.4rem; font-weight: bold; color: #ff4d4d;">
+            I love you more than words can say! ❤️
+        </p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">
+            — Always yours As a friend.
+        </p>
+    </div>
+<script>
+function createPhotoRain() {
+    // This creates one falling photo
+    const leaf = document.createElement('div');
+    leaf.classList.add('falling-photo');
+    
+    // REPLACE THE URL BELOW with your photo link (same one used in the heart)
+    leaf.innerHTML = `<img src="https://via.placeholder.com/100" style="width: 80px; height: 80px; border-radius: 10px; border: 2px solid #f5d76e; object-fit: cover;">`;
+    
+    leaf.style.left = Math.random() * 100 + "vw";
+    leaf.style.position = 'fixed';
+    leaf.style.top = '-100px';
+    leaf.style.zIndex = '-1';
+    leaf.style.opacity = '0.7';
+    
+    // Random speed and rotation for a "falling" feel
+    const duration = Math.random() * 3 + 4 + "s";
+    leaf.style.animation = `fall ${duration} linear forwards, spin ${duration} linear infinite`;
+    
+    document.body.appendChild(leaf);
+
+    // Remove the photo after it falls to keep the phone running smoothly
+    setTimeout(() => { leaf.remove(); }, 7000);
+}
+
+// This controls how many photos fall. 
+// "1000" means a new photo appears every 1 second.
+setInterval(createPhotoRain, 1000);
+</script>
+
+<style>
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+</style>
+<style>
+  body {
+    background-image: url('https://i.postimg.cc/NF4cj96G/IMG-20260424-130751.jpg');
+    background-size: cover;      /* Scales image to fill the screen */
+    background-attachment: fixed; /* Keeps background still while scrolling */
+    background-position: center;  /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+  }
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Focus Space</title>
+</head>
+<body>
+    <main>
+        <header>
+            <h1 id="clock">12:00</h1>
+            <p>What is your main focus for today?</p>
+        </header>
+        
+        <section class="focus-input">
+            <input type="text" placeholder="Type here...">
+        </section>
+
+        <nav class="shortcuts">
+            </nav>
+    </main>
+</body>
+</html>
+<meta name="viewport" content="width=device-width, initial-scale=0.8">
+
